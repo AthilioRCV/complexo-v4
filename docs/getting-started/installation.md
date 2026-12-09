@@ -5,7 +5,7 @@ O README menciona "o arquivo de instalação incluído", mas **não existe insta
 ## 1. Clonar o repositório
 
 ```bash
-git clone https://github.com/kazutoxdd/complexo-v3.git
+git clone https://github.com/AthilioRCV/complexo-v3.git
 cd complexo-v3
 ```
 
