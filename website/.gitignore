@@ -1,0 +1,4 @@
+node_modules
+docsmd/.vitepress/dist
+docsmd/.vitepress/cache
+.vercel

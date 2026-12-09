@@ -1,0 +1,432 @@
+/* ---------------------------------------------------------------------------
+   Visual inspirado na documentação da Apple.
+   Vermelho da marca só em: links no texto, foco e indicador da aba ativa.
+   --------------------------------------------------------------------------- */
+:root {
+  --vp-font-family-base: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+
+  --vp-nav-height: 52px;
+  --vp-nav-logo-height: 20px;
+
+  /* Tema claro */
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: #ffffff;
+  --vp-c-bg-soft: #f5f5f7;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-text-1: #1d1d1f;
+  --vp-c-text-2: #6e6e73;
+  --vp-c-text-3: #86868b;
+  --vp-c-divider: rgba(0, 0, 0, 0.08);
+  --vp-c-gutter: rgba(0, 0, 0, 0.08);
+  --vp-c-border: rgba(0, 0, 0, 0.12);
+
+  --ath-hover-bg: rgba(0, 0, 0, 0.04);
+  --ath-active-bg: rgba(0, 0, 0, 0.06);
+  --ath-surface-hover: #ebebed;
+  --ath-nav-bg: rgba(255, 255, 255, 0.72);
+
+  /* Marca */
+  --vp-c-brand-1: #e11d48;
+  --vp-c-brand-2: #f43f5e;
+  --vp-c-brand-3: #e11d48;
+  --vp-c-brand-soft: var(--ath-active-bg);
+
+  /* Nada de vermelho em código, blocos e superfícies */
+  --vp-code-color: var(--vp-c-text-1);
+  --vp-code-bg: var(--ath-active-bg);
+  --vp-custom-block-info-bg: var(--vp-c-bg-soft);
+  --vp-custom-block-info-border: transparent;
+  --vp-custom-block-tip-bg: var(--vp-c-bg-soft);
+  --vp-custom-block-tip-border: transparent;
+  --vp-custom-block-tip-code-bg: var(--ath-active-bg);
+
+  --vp-sidebar-bg-color: var(--vp-c-bg);
+  --vp-nav-bg-color: var(--ath-nav-bg);
+
+  --scroll-thumb: rgba(0, 0, 0, 0.18);
+  --scroll-thumb-hover: rgba(0, 0, 0, 0.32);
+}
+
+.dark {
+  --vp-c-bg: #1c1c1e;
+  --vp-c-bg-alt: #1c1c1e;
+  --vp-c-bg-soft: #2c2c2e;
+  --vp-c-bg-elv: #2c2c2e;
+  --vp-c-text-1: #f5f5f7;
+  --vp-c-text-2: #a1a1a6;
+  --vp-c-text-3: #6e6e73;
+  --vp-c-divider: rgba(255, 255, 255, 0.08);
+  --vp-c-gutter: rgba(255, 255, 255, 0.08);
+  --vp-c-border: rgba(255, 255, 255, 0.12);
+
+  --ath-hover-bg: rgba(255, 255, 255, 0.05);
+  --ath-active-bg: rgba(255, 255, 255, 0.08);
+  --ath-surface-hover: #3a3a3c;
+  --ath-nav-bg: rgba(28, 28, 30, 0.72);
+
+  --vp-c-brand-1: #fb7185;
+  --vp-c-brand-2: #f43f5e;
+  --vp-c-brand-3: #e11d48;
+
+  --scroll-thumb: rgba(255, 255, 255, 0.16);
+  --scroll-thumb-hover: rgba(255, 255, 255, 0.3);
+}
+
+/* ---------------------------------------------------------------------------
+   Tipografia
+   --------------------------------------------------------------------------- */
+body {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.vp-doc p,
+.vp-doc li {
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.vp-doc a {
+  transition: color 0.15s ease-out;
+}
+
+.vp-doc a:hover {
+  color: var(--vp-c-brand-2);
+}
+
+:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+   Header translúcido
+   --------------------------------------------------------------------------- */
+.VPNav {
+  background: var(--ath-nav-bg) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 0.5px solid var(--vp-c-divider);
+}
+
+.VPNavBar,
+.VPNavBar:not(.home),
+.VPNavBar .content-body,
+.VPNavBar.has-sidebar .title,
+.VPNavBar .divider-line {
+  background: transparent !important;
+}
+
+.VPNavBar .divider {
+  display: none;
+}
+
+.VPNavBarTitle .title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border-bottom: 0 !important;
+}
+
+.VPNavBarTitle .logo {
+  border-radius: 5px;
+}
+
+.VPNavBarMenuLink {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--vp-c-text-2);
+  transition: color 0.15s ease-out;
+}
+
+.VPNavBarMenuLink:hover,
+.VPNavBarMenuLink.active {
+  color: var(--vp-c-text-1);
+}
+
+.VPSocialLink,
+.VPNavBarAppearance {
+  color: var(--vp-c-text-2);
+}
+
+/* Faixa do celular (menu + "Nesta página") */
+.VPLocalNav {
+  background: var(--ath-nav-bg) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 0.5px solid var(--vp-c-divider) !important;
+}
+
+/* ---------------------------------------------------------------------------
+   Sidebar: só texto, sem ícones, sem divisórias
+   --------------------------------------------------------------------------- */
+.VPSidebar {
+  border-right: 0.5px solid var(--vp-c-divider);
+}
+
+.VPSidebar .group + .group {
+  border-top: 0;
+  padding-top: 24px;
+}
+
+/* Títulos de seção */
+.VPSidebarItem.level-0 > .item .text {
+  padding: 0 0 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--vp-c-text-2);
+}
+
+/* Itens */
+.VPSidebarItem.level-1 > .item {
+  padding: 0;
+}
+
+.VPSidebarItem.level-1 > .item > .indicator {
+  display: none;
+}
+
+.VPSidebarItem.level-1 > .item > .link {
+  display: block;
+  width: 100%;
+  margin: 1px 0 1px -10px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background-color 0.15s ease-out;
+}
+
+.VPSidebarItem.level-1 > .item > .link > .text {
+  padding: 0;
+  font-size: 13.5px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: var(--vp-c-text-2);
+  transition: color 0.15s ease-out;
+}
+
+.VPSidebarItem.level-1.is-link > .item > .link:hover {
+  background: var(--ath-hover-bg);
+}
+
+.VPSidebarItem.level-1.is-link > .item > .link:hover > .text {
+  color: var(--vp-c-text-1);
+}
+
+.VPSidebarItem.level-1.is-active > .item > .link {
+  background: var(--ath-active-bg);
+}
+
+.VPSidebarItem.level-1.is-active > .item > .link > .text {
+  color: var(--vp-c-text-1);
+  font-weight: 500;
+}
+
+/* "Nesta página": item ativo sem vermelho */
+.VPDocAsideOutline .outline-link {
+  color: var(--vp-c-text-2);
+  transition: color 0.15s ease-out;
+}
+
+.VPDocAsideOutline .outline-link:hover,
+.VPDocAsideOutline .outline-link.active {
+  color: var(--vp-c-text-1);
+}
+
+.VPDocAsideOutline .outline-marker {
+  background-color: var(--vp-c-text-1);
+}
+
+/* Anterior / próxima */
+.VPDocFooter .pager-link {
+  border-color: var(--vp-c-divider);
+  transition: background-color 0.15s ease-out;
+}
+
+.VPDocFooter .pager-link:hover {
+  border-color: var(--vp-c-divider);
+  background: var(--ath-hover-bg);
+}
+
+.VPDocFooter .pager-link .title {
+  color: var(--vp-c-text-1);
+}
+
+/* ---------------------------------------------------------------------------
+   Conteúdo
+   --------------------------------------------------------------------------- */
+
+/* Tabelas largas ocupam a largura toda e rolam no celular */
+.vp-doc table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.vp-doc th {
+  white-space: nowrap;
+}
+
+.vp-doc tr:nth-child(2n) {
+  background: transparent;
+}
+
+/* Links para o código no GitHub */
+.vp-doc a[href^='https://github.com/AthilioRCV/complexo-v4/blob/']::after {
+  content: '↗';
+  font-size: 0.75em;
+  margin-left: 2px;
+  opacity: 0.6;
+}
+
+/* Diagramas Mermaid centralizados e com rolagem */
+.vp-doc .mermaid {
+  display: flex;
+  justify-content: safe center;
+  overflow-x: auto;
+  margin: 16px 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+}
+
+/* ---------------------------------------------------------------------------
+   Barra de rolagem discreta
+   --------------------------------------------------------------------------- */
+@supports not selector(::-webkit-scrollbar) {
+  html,
+  .VPSidebar,
+  .VPDocAsideOutline,
+  .vp-doc table,
+  .vp-doc .mermaid,
+  .vp-doc div[class*='language-'] pre {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+  background-clip: content-box;
+}
+
+.VPSidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.VPSidebar::-webkit-scrollbar-thumb {
+  border-width: 1px;
+  background: transparent;
+  background-clip: content-box;
+}
+
+.VPSidebar:hover::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  background-clip: content-box;
+}
+
+/* Cada documentação é um "locale" (ver config.mts). O seletor de idioma nativo não é usado */
+.VPNavBarTranslations,
+.VPNavScreenTranslations {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------------------------
+   Tradução automática (Google): esconde a barra e os balões do tradutor
+   --------------------------------------------------------------------------- */
+body {
+  top: 0 !important;
+}
+
+iframe.skiptranslate,
+.skiptranslate > iframe,
+.goog-te-banner-frame,
+.goog-te-balloon-frame,
+#goog-gt-tt,
+.goog-tooltip,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.VIpgJd-ZVi9od-xl07Ob-OEVmcd,
+#google_translate_element {
+  display: none !important;
+}
+
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* O tradutor envolve o texto em <font>: herdar o estilo do elemento original */
+font {
+  color: inherit !important;
+  background: transparent !important;
+}
+
+/* As regras do VitePress têm escopo (data-v) e ganham das de cima: reforço das cores */
+.VPSidebarItem.level-0 > .item > .text,
+.VPSidebarItem.level-0.has-active > .item > .text {
+  color: var(--vp-c-text-2) !important;
+}
+
+.VPSidebarItem.level-1 > .item > .link > .text {
+  color: var(--vp-c-text-2) !important;
+}
+
+.VPSidebarItem.level-1.is-link > .item > .link:hover > .text,
+.VPSidebarItem.level-1.is-active > .item > .link > .text {
+  color: var(--vp-c-text-1) !important;
+}
+
+.VPNavBarMenuLink {
+  color: var(--vp-c-text-2) !important;
+  font-weight: 400 !important;
+}
+
+.VPNavBarMenuLink:hover,
+.VPNavBarMenuLink.active {
+  color: var(--vp-c-text-1) !important;
+}
+
+/* Espaço entre seções da sidebar: 24px, sem somar o padding padrão do VitePress */
+.VPSidebarItem.level-0 {
+  padding-bottom: 0 !important;
+}
+
+/* Blocos de código: o VitePress usa bg-alt, que aqui é igual ao fundo da página */
+:root {
+  --vp-code-block-bg: var(--vp-c-bg-soft);
+  --vp-code-copy-code-bg: var(--ath-surface-hover);
+  --vp-code-copy-code-hover-bg: var(--ath-surface-hover);
+}
+
+.vp-doc div[class*='language-'] {
+  border-radius: 12px;
+}
